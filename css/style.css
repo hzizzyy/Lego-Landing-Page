@@ -1,0 +1,592 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --lego-red: #DA0F20;
+  --lego-yellow: #FFD700;
+  --lego-blue: #006CB7;
+  --lego-dark: #1A1A2E;
+  --lego-navy: #1E2233;
+  --lego-light-blue: #D0E8F5;
+  --lego-mid-blue: #3D7CC9;
+  --lego-bg: #F4F4F4;
+  --white: #FFFFFF;
+  --text-dark: #1A1A1A;
+  --text-mid: #444;
+  --text-light: #888;
+}
+
+body {
+  font-family: 'Nunito Sans', sans-serif;
+  color: var(--text-dark);
+  background: var(--white);
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ─── NAVBAR ─────────────────────────────────── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--white);
+  border-bottom: 2px solid #eee;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  height: 60px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  gap: 16px;
+}
+
+.nav-logo-wrap {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.nav-logo-img {
+  width: 46px;
+  height: 46px;
+  object-fit: cover;
+  display: block;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--lego-red);
+}
+
+.nav-links .sale-link a {
+  color: var(--lego-red);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.nav-search-img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.nav-icon-img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  display: block;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.nav-search-img:hover,
+.nav-icon-img:hover {
+  transform: scale(1.08);
+}
+
+/* ─── HERO BANNER ────────────────────────────── */
+.hero {
+  width: 100%;
+  min-height: 400px;
+  background-color: #dfe4e8;
+  background-image: url("../assets/images/MainBanner.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: right center;
+  display: flex;
+  align-items: center;
+  padding: 40px 80px;
+}
+
+.hero-text {
+  max-width: 420px;
+}
+
+.hero-text h1 {
+  font-family: 'Nunito', sans-serif;
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.hero-text p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-mid);
+}
+
+.btn-primary {
+  margin-top: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  color: #111;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  border: none;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+}
+
+/* ─── MISSION SECTION ────────────────────────── */
+.mission {
+  background: var(--white);
+  text-align: center;
+  padding: 80px 40px 60px;
+}
+
+.mission h2 {
+  font-family: 'Nunito', sans-serif;
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--text-dark);
+  margin-bottom: 20px;
+}
+
+.mission > p {
+  max-width: 560px;
+  margin: 0 auto 56px;
+  font-size: 15px;
+  color: var(--text-mid);
+  line-height: 1.7;
+}
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.pillar-card {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2.5px solid var(--lego-dark);
+  box-shadow: 4px 4px 0 var(--lego-dark);
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.pillar-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--lego-dark);
+}
+
+.pillar-img {
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.pillar-card:nth-child(1) .pillar-img { background: #B2D4A6; }
+.pillar-card:nth-child(2) .pillar-img { background: #3D7CC9; }
+.pillar-card:nth-child(3) .pillar-img { background: #E8C0D8; }
+
+.pillar-icon-wrap {
+  width: 90px;
+  height: 90px;
+  animation: pillar-bob 2.5s ease-in-out infinite;
+}
+
+.pillar-real-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.6);
+}
+
+@keyframes pillar-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.pillar-card:nth-child(2) .pillar-icon-wrap { animation-delay: 0.4s; }
+.pillar-card:nth-child(3) .pillar-icon-wrap { animation-delay: 0.8s; }
+
+.pillar-body {
+  padding: 20px 20px 24px;
+  background: var(--white);
+  text-align: left;
+}
+
+.pillar-body h3 {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.pillar-body p {
+  font-size: 13px;
+  color: var(--text-mid);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--text-dark);
+  text-decoration: none;
+  border-bottom: 2px solid var(--text-dark);
+  padding-bottom: 1px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.read-more:hover {
+  color: var(--lego-red);
+  border-color: var(--lego-red);
+}
+
+/* ─── FOOTER ─────────────────────────────────── */
+footer {
+  background: var(--lego-navy);
+  color: #ccc;
+  padding: 56px 60px 32px;
+}
+
+.footer-logo-img {
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 14px;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 180px repeat(4, 1fr);
+  gap: 32px;
+  margin-bottom: 48px;
+}
+
+.footer-brand .nav-logo {
+  display: inline-block;
+  margin-bottom: 14px;
+}
+
+.footer-location {
+  font-size: 13px;
+  color: #aaa;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.footer-links-col h4 {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+
+.footer-links-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.footer-links-col a {
+  text-decoration: none;
+  color: #bbb;
+  font-size: 13px;
+  transition: color 0.2s;
+}
+
+.footer-links-col a:hover {
+  color: var(--lego-yellow);
+}
+
+.footer-quick {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  color: #bbb;
+}
+
+.footer-quick a {
+  color: #bbb;
+  text-decoration: none;
+  font-weight: 700;
+  transition: color 0.2s;
+}
+
+.footer-quick a:hover {
+  color: var(--lego-yellow);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 24px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.footer-bottom span {
+  font-size: 12px;
+  color: #777;
+  margin-right: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.social-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ccc;
+  font-size: 14px;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.social-icon:hover {
+  background: var(--lego-yellow);
+  color: var(--lego-dark);
+}
+
+/* ─── ANIMATIONS ─────────────────────────────── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+/* ─── TABLET ─────────────────────────────────── */
+@media (max-width: 1024px) {
+  nav {
+    padding: 0 24px;
+  }
+
+  .nav-links {
+    gap: 20px;
+  }
+
+  .hero {
+    min-height: 340px;
+    padding: 32px 40px;
+    background-position: center right;
+  }
+
+  .hero-text h1 {
+    font-size: 34px;
+  }
+
+  .mission {
+    padding: 64px 24px 48px;
+  }
+
+  .pillars {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-top {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  footer {
+    padding: 48px 32px 28px;
+  }
+}
+
+/* ─── MOBILE ─────────────────────────────────── */
+@media (max-width: 768px) {
+  nav {
+    padding: 12px 16px;
+    height: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .nav-logo-wrap,
+  .nav-actions {
+    width: 100%;
+    justify-content: center;
+    display: flex;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: center;
+    gap: 14px 18px;
+    margin: 8px 0;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+  }
+
+  .hero {
+    min-height: 300px;
+    padding: 24px 20px;
+    background-position: center;
+    align-items: flex-end;
+  }
+
+  .hero-text {
+    max-width: 100%;
+    background: rgba(255,255,255,0.85);
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .hero-text h1 {
+    font-size: 28px;
+  }
+
+  .hero-text p {
+    font-size: 14px;
+  }
+
+  .mission {
+    padding: 56px 20px 40px;
+  }
+
+  .mission h2 {
+    font-size: 28px;
+  }
+
+  .mission > p {
+    font-size: 14px;
+    margin-bottom: 32px;
+  }
+
+  .pillars {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .pillar-img {
+    height: 180px;
+  }
+
+  footer {
+    padding: 40px 20px 24px;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .footer-bottom {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .footer-bottom span {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 8px;
+  }
+}
+
+/* ─── SMALL MOBILE ───────────────────────────── */
+@media (max-width: 480px) {
+  .hero {
+    min-height: 260px;
+    padding: 16px;
+  }
+
+  .hero-text {
+    padding: 14px;
+  }
+
+  .hero-text h1 {
+    font-size: 24px;
+  }
+
+  .mission h2 {
+    font-size: 24px;
+  }
+
+  .pillar-body {
+    padding: 18px;
+  }
+
+  .pillar-body h3 {
+    font-size: 17px;
+  }
+
+  .pillar-body p {
+    font-size: 12px;
+  }
+
+  .btn-primary {
+    font-size: 13px;
+    padding: 10px 16px;
+  }
+
+  .nav-links {
+    gap: 10px 14px;
+  }
+
+  .nav-actions {
+    gap: 12px;
+  }
+}
